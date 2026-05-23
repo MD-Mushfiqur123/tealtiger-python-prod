@@ -85,7 +85,7 @@ async def main():
         guardrail_engine=engine
     )
 
-    response = await client.chat.completions.create(
+    response = await client.chat.create(
         model="gpt-4",
         messages=[{"role": "user", "content": "Hello!"}]
     )
@@ -187,7 +187,7 @@ circuit = TealCircuit(
 
 # Wraps provider calls with circuit breaker protection
 response = await circuit.execute(
-    lambda: client.chat.completions.create(model="gpt-4", messages=messages)
+    lambda: client.chat.create(model="gpt-4", messages=messages)
 )
 ```
 
@@ -225,7 +225,7 @@ context = ContextManager.create_context(
 )
 
 # Context propagates through TealEngine, TealAudit, and all providers
-response = await client.chat.completions.create(
+response = await client.chat.create(
     model="gpt-4",
     messages=[{"role": "user", "content": "Hello"}],
     context=context

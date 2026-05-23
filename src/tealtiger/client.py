@@ -1,4 +1,14 @@
-"""TealTiger client for policy evaluation and tool execution."""
+"""TealTiger client for policy evaluation and tool execution.
+
+.. deprecated::
+    Use the guarded provider clients from ``tealtiger.clients`` instead
+    (TealOpenAI, TealAnthropic, TealGemini, TealBedrock, etc.).
+    These provide full integration with guardrails, cost tracking,
+    and enterprise governance components.
+    
+    This class is retained for backward compatibility with existing
+    Security Sidecar Agent deployments.
+"""
 
 import logging
 import time
@@ -21,7 +31,13 @@ class TealTigerError(Exception):
 
 
 class TealTiger:
-    """Main client for interacting with the TealTiger Security Sidecar Agent."""
+    """Main client for interacting with the TealTiger Security Sidecar Agent.
+    
+    .. deprecated::
+        Use the guarded provider clients from ``tealtiger.clients`` instead
+        (TealOpenAI, TealAnthropic, etc.) for integrated security, guardrails,
+        and cost tracking.
+    """
 
     def __init__(
         self,
